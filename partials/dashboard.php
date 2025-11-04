@@ -40,18 +40,18 @@
 
         </header>
 
-        <table>
-            <thead><tr><th>Κωδικός</th><th>Προϊόν</th><th>Λήγει</th><th>Κατάσταση</th></tr></thead><tbody>
+        <table class="table">
+            <thead class="table-light"><tr><th>Κωδικός</th><th>Προϊόν</th><th>Λήγει</th><th>Κατάσταση</th></tr></thead><tbody>
                 <?php
                     foreach ( $rows as $r ) {
                         $out = '<tr>';
-                        $out .= '<td style="padding:6px;border:1px solid #ddd;">' . esc_html( $r['license_key'] ) . '</td>';
-                        $out .= '<td style="padding:6px;border:1px solid #ddd;">' . esc_html( $r['product_id'] ) . '</td>';
-                        $out .= '<td style="padding:6px;border:1px solid #ddd;">' . esc_html( $r['date_expires'] ) . '</td>';
-                        $out .= '<td style="padding:6px;border:1px solid #ddd;">' . esc_html( $r['status'] ) . '</td>';
+                            $out .= '<td>' . esc_html( $r['license_key'] ) . '</td>';
+                            $out .= '<td>' . esc_html( $r['product_id'] ) . '</td>';
+                            $out .= '<td>' . esc_html( $r['date_expires'] ) . '</td>';
+                            $out .= '<td>' . esc_html( $r['status'] ) . '</td>';
                         $out .= '</tr>';
+                        echo $out;
                     }
-                    echo $out;
                 ?>
             </tbody>
         </table>

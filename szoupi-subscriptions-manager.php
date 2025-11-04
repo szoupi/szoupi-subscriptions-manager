@@ -3,7 +3,7 @@
  * Plugin Name: Szoupi Subscriptions Manager
  * Description: Διαχειρίζεται ετήσιες άδειες για ψηφιακά προϊόντα (σύνδεση με Easy Digital Downloads).
  * Version: 1.0.0
- * Author: Your Name
+ * Author: Szoupi
  * Text Domain: szoupi-subscriptions-manager
  */
 
@@ -24,7 +24,7 @@ class Szoupi_Subscriptions_Manager {
 
     private function __construct() {
         global $wpdb;
-        $this->table_name = $wpdb->prefix . 'szoupi_sm_licences'; // συνηθισμένο όνομα: wp_szoupi_sm_licences
+        $this->table_name = $wpdb->prefix . 'szoupi_sm_licences'; 
 
         register_activation_hook( __FILE__, array( $this, 'on_activate' ) );
         register_uninstall_hook( __FILE__, array( 'Szoupi_Subscriptions_Manager', 'on_uninstall' ) );
@@ -45,7 +45,7 @@ class Szoupi_Subscriptions_Manager {
                 'szoupi-my-licenses',         // Slug
                 'szoupi_load_dashboard_page', // Callback
                 'dashicons-admin-network',    // Icon
-                80                            // Position
+                1                            // Position
             );
         });
 
@@ -126,7 +126,7 @@ class Szoupi_Subscriptions_Manager {
                     'date_created' => $now,
                     'date_activated' => $now,
                     'date_expires' => $expires,
-                    'status' => 'active',
+                    'status' => '1',
                 ),
                 array( '%d', '%s', '%d', '%d', '%s', '%s', '%s', '%s' )
             );
@@ -172,10 +172,7 @@ class Szoupi_Subscriptions_Manager {
         ) );
     }
 
-    public function rest_check_license( 
-        
-        $request
-    ) {
+    public function rest_check_license($request) {
         $key = $request->get_param( 'license_key' );
         if ( empty( $key ) ) {
             return new WP_REST_Response( array( 'valid' => false ), 400 );
@@ -189,7 +186,7 @@ class Szoupi_Subscriptions_Manager {
         }
 
         $now = current_time( 'mysql' );
-        $valid = ( $row['status'] === 'active' ) && ( strtotime( $row['date_expires'] ) > strtotime( $now ) );
+        $valid = ( $row['status'] === '1' ) && ( strtotime( $row['date_expires'] ) > strtotime( $now ) );
 
         return new WP_REST_Response( array(
             'valid' => $valid,
