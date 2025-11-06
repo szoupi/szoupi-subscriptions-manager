@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Szoupi Subscriptions Manager
  * Description: Διαχειρίζεται ετήσιες άδειες για ψηφιακά προϊόντα (σύνδεση με Easy Digital Downloads).
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Szoupi
  * Text Domain: szoupi-subscriptions-manager
  */
