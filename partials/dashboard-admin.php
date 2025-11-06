@@ -14,7 +14,9 @@
             ORDER BY date_expires DESC"), ARRAY_A );
 
         if ( empty( $rows ) ) {
-            echo '<p>Δεν βρέθηκαν άδειες για τον λογαριασμό σου.</p>';
+            echo '<p>' 
+                . esc_html__( 'No licenses found for your account.', 'szoupi-subscriptions-manager' ) 
+            . '</p>';
         }
 
 ?>
