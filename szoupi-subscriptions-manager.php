@@ -114,6 +114,9 @@ class Szoupi_Subscriptions_Manager {
             $now = current_time( 'mysql' );
             $expires = date( 'Y-m-d H:i:s', strtotime( '+1 year', current_time( 'timestamp' ) ) );
 
+
+            // TODO: Έλεγχος για υπάρχουσα άδεια για το ίδιο προϊόν/χρήστη αν χρειάζεται
+            // οπότε γίνεται ενημέρωση αντί για εισαγωγή.
             // Αποθήκευση
             global $wpdb;
             $wpdb->insert(
@@ -186,6 +189,8 @@ class Szoupi_Subscriptions_Manager {
         }
 
         $now = current_time( 'mysql' );
+
+        // check validity based on status and expiration date
         $valid = ( $row['status'] === '1' ) && ( strtotime( $row['date_expires'] ) > strtotime( $now ) );
 
         return new WP_REST_Response( array(
