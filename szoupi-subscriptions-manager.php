@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Szoupi Subscriptions Manager
  * Description: Διαχειρίζεται ετήσιες άδειες για ψηφιακά προϊόντα (σύνδεση με Easy Digital Downloads).
- * Version: 1.0.1
+ * Version: 1.1.0
  * Author: Szoupi
  * Text Domain: szoupi-subscriptions-manager
  */
@@ -37,20 +37,39 @@ class Szoupi_Subscriptions_Manager {
 
         // Shortcode για προβολή αδειών του τρέχοντος χρήστη
         // add_shortcode( 'szoupi_my_licenses', array( $this, 'shortcode_my_licenses' ) );
+
+
+
+        // PLUGIN MENU
         add_action('admin_menu', function() {
             add_menu_page(
-                'Szoupi Licenses',              // Page title
-                'Szoupi Licenses',              // Menu title
-                'read',                       // Capability
-                'szoupi-my-licenses',         // Slug
-                'szoupi_load_dashboard_page', // Callback
+                'Szoupi Licenses',                 // Page title
+                'Szoupi Licenses',                // Menu title
+                'manage_options',                // Capability
+                'szoupi-subscriptions-manager',           // Slug
+                'szoupi_load_admin_dashboard_page',                            // Callback
                 'dashicons-admin-network',    // Icon
                 1                            // Position
             );
         });
+        function szoupi_load_admin_dashboard_page(){
+            require_once 'partials/dashboard-admin.php';
+        }         
 
-        function szoupi_load_dashboard_page(){
-            require_once 'partials/dashboard.php';
+    
+
+        // PAGE USER DASHBOARD
+        add_action('admin_menu', function() {
+            add_submenu_page('szoupi-subscriptions-manager',
+                'My Licenses',              // Page title
+                'My Licenses',              // Menu title
+                'read',                       // Capability
+                'user-dashboard',         // Slug
+                'szoupi_load_user_dashboard_page', // Callback
+            );
+        });
+        function szoupi_load_user_dashboard_page(){
+            require_once 'partials/dashboard-user.php';
         }
 
     

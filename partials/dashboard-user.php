@@ -31,22 +31,27 @@
                 <div>
                     <h2>My licenses</h2>
                     <br>
-
                 </div>
-
             </div>
-
-
-
         </header>
 
-        <table class="table">
-            <thead class="table-light"><tr><th>Κωδικός</th><th>Προϊόν</th><th>Λήγει</th><th>Κατάσταση</th></tr></thead><tbody>
+        <table class="wp-list-table widefat fixed striped">
+            <thead class="table-light">
+                <tr>
+                    <th><?php echo esc_html__( 'Code', 'szoupi-subscriptions-manager' ); ?></th>
+                    <th><?php echo esc_html__( 'Product', 'szoupi-subscriptions-manager' ); ?></th>
+                    <th><?php echo esc_html__( 'Expires', 'szoupi-subscriptions-manager' ); ?></th>
+                    <th><?php echo esc_html__( 'Status', 'szoupi-subscriptions-manager' ); ?></th>     
+                </tr>
+            </thead>
+            
+            <tbody>
                 <?php
                     foreach ( $rows as $r ) {
                         $out = '<tr>';
                             $out .= '<td>' . esc_html( $r['license_key'] ) . '</td>';
-                            $out .= '<td>' . esc_html( $r['product_id'] ) . '</td>';
+                            // $out .= '<td>' . esc_html( $r['product_id'] ) . '</td>';
+                            $out .= '<td>' . esc_html(get_the_title( $r['product_id'] )) . '</td>';
                             $out .= '<td>' . esc_html( $r['date_expires'] ) . '</td>';
                             $out .= '<td>' . esc_html( $r['status'] ) . '</td>';
                         $out .= '</tr>';
